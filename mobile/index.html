@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>云窗自习 · 移动版 · 到座首页</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="css/mobile.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('yc-theme')||'light')}catch(e){}</script>
+<script src="../js/intro-gate.js"></script>
+</head>
+<body>
+<header class="m-bar">
+  <span class="m-mark">窗</span>
+  <span class="m-title">云窗自习<small>移动版 · 扫码到座</small></span>
+  <span class="m-sp"></span>
+  <button class="m-iconbtn" id="m-theme" aria-label="切换主题">☾</button>
+  <a class="m-iconbtn" href="../index.html" aria-label="桌面版" title="桌面版">⌨</a>
+</header>
+
+<main class="m-wrap">
+  <div class="m-card m-hero">
+    <h1>推窗即座 · 扫码即用</h1>
+    <p>实地调研分区 + 扫码到座签到。选择楼栋分区查看空闲分布，或扫描桌面二维码直接到座。</p>
+    <div class="m-stats">
+      <div class="m-stat"><b id="m-stat-bld">0</b><span>已调研楼栋</span></div>
+      <div class="m-stat"><b id="m-stat-free">0</b><span>调研总席位</span></div>
+      <div class="m-stat"><b id="m-stat-use">—</b><span>我的使用</span></div>
+    </div>
+  </div>
+  <div class="m-row m-no-print">
+    <a class="m-btn m-btn--primary" href="scan.html">◎ 扫码签到</a>
+    <a class="m-btn" href="seat.html">▧ 我的座位</a>
+  </div>
+  <div id="m-buildings"></div>
+</main>
+
+<nav class="m-tab">
+  <a data-tab="index" href="index.html"><span class="t-ic">▤</span>到座首页</a>
+  <a data-tab="scan" href="scan.html"><span class="t-ic">◎</span>扫码签到</a>
+  <a data-tab="seat" href="seat.html"><span class="t-ic">▧</span>我的座位</a>
+  <a href="../index.html"><span class="t-ic">⌨</span>桌面版</a>
+</nav>
+
+<script src="../data/spaces.data.js"></script>
+<script src="../data/seats.data.js"></script>
+<script src="../js/data.js"></script>
+<script src="js/survey.js"></script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

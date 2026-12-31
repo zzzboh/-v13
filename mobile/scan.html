@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>云窗自习 · 移动版 · 扫码签到</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="css/mobile.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('yc-theme')||'light')}catch(e){}</script>
+</head>
+<body>
+<header class="m-bar">
+  <span class="m-mark">窗</span>
+  <span class="m-title">云窗自习<small>移动版 · 扫码签到</small></span>
+  <span class="m-sp"></span>
+  <button class="m-iconbtn" id="m-theme" aria-label="切换主题">☾</button>
+  <a class="m-iconbtn" href="../index.html" aria-label="桌面版" title="桌面版">⌨</a>
+</header>
+
+<main class="m-wrap">
+  <div class="m-card m-scan-card">
+    <div class="m-h">◎ 扫码签到</div>
+    <p class="m-sub">将桌面座位二维码对准取景框，识别后核对座位并签到使用。</p>
+    <div class="m-view" id="m-view">
+      <video id="m-video" playsinline autoplay muted></video>
+      <canvas id="m-canvas" hidden></canvas>
+      <div class="m-frame" aria-hidden="true"><span class="m-scanline"></span></div>
+      <div class="m-view-mask" id="m-view-mask">
+        <div class="m-view-ic">▣</div>
+        <p id="m-view-tip">点击下方按钮开启摄像头</p>
+        <button class="m-btn m-btn--primary" id="m-start">开启摄像头扫码</button>
+      </div>
+      <div class="m-view-actions" id="m-view-actions" hidden>
+        <button class="m-iconbtn" id="m-torch" aria-label="切换手电筒" title="手电筒" hidden>☀</button>
+        <button class="m-iconbtn" id="m-stop" aria-label="关闭摄像头" title="关闭摄像头">✕</button>
+      </div>
+    </div>
+    <div class="m-row m-scan-tools">
+      <label class="m-btn m-btn--sm" for="m-file">▤ 相册识别</label>
+      <input id="m-file" type="file" accept="image/*" hidden>
+      <button class="m-btn m-btn--sm" id="m-manual-toggle">⌨ 手动输入编号</button>
+    </div>
+    <div id="m-manual" hidden>
+      <label class="m-label">座位编号</label>
+      <div class="m-row">
+        <input class="m-select" id="m-manual-input" type="text" placeholder="如 J1-104-R1-01" autocomplete="off">
+        <button class="m-btn m-btn--primary" id="m-manual-go">查询</button>
+      </div>
+      <p class="m-sub" id="m-manual-err"></p>
+    </div>
+  </div>
+
+  <div id="m-result"></div>
+
+  <div class="m-card">
+    <div class="m-sec-t">签到说明</div>
+    <p class="m-sub">座位二维码由管理者生成并张贴在桌面，用户端只需扫码无需展示二维码。扫码识别后核对座位信息并点击「签到使用」，座位即转为「使用中」，与桌面版状态同步。若摄像头不可用，可改用相册识别或手动输入编号。</p>
+    <div class="m-row"><a class="m-btn m-btn--sm" href="seat.html">查看我的座位 →</a><a class="m-btn m-btn--sm" href="index.html">返回到座首页</a></div>
+  </div>
+</main>
+
+<nav class="m-tab">
+  <a data-tab="index" href="index.html"><span class="t-ic">▤</span>到座首页</a>
+  <a data-tab="scan" href="scan.html"><span class="t-ic">◎</span>扫码签到</a>
+  <a data-tab="seat" href="seat.html"><span class="t-ic">▧</span>我的座位</a>
+  <a href="../index.html"><span class="t-ic">⌨</span>桌面版</a>
+</nav>
+
+<script src="../data/spaces.data.js"></script>
+<script src="../data/seats.data.js"></script>
+<script src="../js/data.js"></script>
+<script src="js/survey.js"></script>
+<script src="../js/vendor/jsqr.js"></script>
+<script src="js/mobile.js"></script>
+<script src="js/scan.js"></script>
+</body>
+</html>
