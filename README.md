@@ -145,10 +145,12 @@ P03 状态机：`未签到 → 使用中 → 临时保留 → 使用中 → 结�
 | 环节 | 地址 | 负责人 |
 |---|---|---|
 | GitHub 仓库 | `git@github.com:Ncy-bird/exploration-of-study-spaces.git` | 吴迪建骨架，组长统筹 |
-| 开发舱运行服务 | （待组长翟嘉怡填写） | 翟嘉怡 |
-| 展廊作品链接 | （待组长翟嘉怡填写） | 翟嘉怡 |
+| 开发舱运行服务 | `http://162.105.19.127:8110/` | 翟嘉怡 |
+| 展廊作品链接 | `http://162.105.19.127:8110/` | 翟嘉怡 |
 
 三处地址须保持一致，由组长在提交前逐一打开核对。
+
+校外访问镜像（GitHub Pages，与开发舱内容一致）：`https://zzzboh.github.io/-v13/` 。开发舱服务为舱内 `python3 -m http.server 8110` 静态服务（目录 `~/site-v13`）；舱重启或释放后重跑 `cd ~/site-v13 && nohup python3 -m http.server 8110 --bind 0.0.0.0 > ~/yc-server.log 2>&1 &` 即可恢复。
 
 ## 12. 成员分工与公共文件 owner
 
